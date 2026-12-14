@@ -7,4 +7,4 @@ run: main
 	./main
 
 main: main.c displayInfos.c
-	gcc -Wall -std=gnu99 -lm -lpthread -o main main.c displayInfos.c
+	gcc -Wall -std=gnu99 -lm -lpthread -llua -o main main.c displayInfos.c

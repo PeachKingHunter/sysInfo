@@ -1,0 +1,15 @@
+{
+    "diagnostics.globals": [
+        "printArchitecture",
+        "printCPU",
+        "printUpTime",
+        "printOS",
+        "printUserName",
+        "printDistroName",
+        "printNbPackages",
+        "printMemory",
+        "printDesktopEnvironement",
+        "printXdgBackend",
+        "printShell"
+    ]
+}
