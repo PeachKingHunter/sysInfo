@@ -1,2 +1,2 @@
 # sysInfo
-Give information about your computer
+Display informations about your computer
