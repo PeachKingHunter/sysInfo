@@ -2,50 +2,59 @@
 #include <lua.h>
 #include <stdio.h>
 
-int lfPrintUserName(lua_State* L) {
+int lfPrintUserName(lua_State *L) {
   // Get an environement variable & print it
   const char *string = getenv("USER");
-	printf("\033[31mUser\033[0m: ");
-	printf("%s\n", string);
-	return 0;
+  printf("\033[31mUser\033[0m: ");
+  printf("%s\n", string);
+  return 0;
 }
 
-int lfPrintDesktopEnvironement(lua_State* L) {
+int lfPrintDesktopEnvironement(lua_State *L) {
   // Get an environement variable & print it
   const char *string = getenv("DESKTOP_SESSION");
-	printf("\033[31mDesktop Environement\033[0m: ");
-	printf("%s\n", string);
-	return 0;
+  printf("\033[31mDesktop Environement\033[0m: ");
+  if (string != NULL)
+    printf("%s\n", string);
+  else
+    printf("NONE\n");
+  return 0;
 }
 
-int lfPrintXdgBackend(lua_State* L) {
+int lfPrintXdgBackend(lua_State *L) {
   // Get an environement variable & print it
   const char *string = getenv("XDG_BACKEND");
-	printf("\033[31mXdg Backend\033[0m: ");
-	printf("%s\n", string);
-	return 0;
+  printf("\033[31mXdg Backend\033[0m: ");
+  if (string != NULL)
+    printf("%s\n", string);
+  else
+    printf("NONE\n");
+  return 0;
 }
 
-int lfPrintShell(lua_State* L) {
+int lfPrintShell(lua_State *L) {
   // Get an environement variable & print it
   const char *string = getenv("SHELL");
-	printf("\033[31mShell\033[0m: ");
-	printf("%s\n", string);
-	return 0;
+  printf("\033[31mShell\033[0m: ");
+  if (string != NULL)
+    printf("%s\n", string);
+  else
+    printf("NONE\n");
+  return 0;
 }
 
 // Just print if it's Linux Or Windows
-int lfPrintOS(lua_State* L) {
+int lfPrintOS(lua_State *L) {
 #ifdef __linux__
   printf("\033[31mKernel\033[0m: LINUX\n");
 #elif _WIN32
   printf("WINDOWS\n");
 #endif
-	return 0;
+  return 0;
 }
 
 // Print the distro of Linux
-int lfPrintDistroName(lua_State* L) {
+int lfPrintDistroName(lua_State *L) {
   char res[100];
   res[99] = '\0';
   int resIndex = 0;
@@ -87,10 +96,10 @@ int lfPrintDistroName(lua_State* L) {
   }
   printf("\n");
   fclose(file);
-	return 0;
+  return 0;
 }
 
-int lfPrintMemory(lua_State* L) {
+int lfPrintMemory(lua_State *L) {
   // Open file
   FILE *file = fopen("/proc/meminfo", "r");
   if (file == NULL)
@@ -126,9 +135,10 @@ int lfPrintMemory(lua_State* L) {
   printf("\033[31mMemory\033[0m: %0.2f on %0.2f Go (%0.2f%%)\n", usedMemory,
          memTotal, pourcentage);
   fclose(file);
+  return 0;
 }
 
-int lfPrintUpTime(lua_State* L) {
+int lfPrintUpTime(lua_State *L) {
   // Open file
   FILE *file = fopen("/proc/uptime", "r");
   if (file == NULL)
@@ -159,7 +169,7 @@ int lfPrintUpTime(lua_State* L) {
   }
 
   fclose(file);
-	return 0;
+  return 0;
 }
 
 int commandOutput(char *buffer, int bufferSize, const char *command) {
@@ -195,16 +205,16 @@ void printForAPackageManger(const char *name, const char *command) {
     printf(" %d (%s)\n", valTmp, name);
 }
 
-int lfPrintNbPackages(lua_State* L) {
+int lfPrintNbPackages(lua_State *L) {
   // Print how much packages for mains package managers
   printf("\033[31mPackages\033[0m:");
   printForAPackageManger("pacman", "pacman -Qq 2> /dev/null | wc -l");
   printForAPackageManger("rpm", "rpm -qa 2> /dev/null | wc -l");
   printForAPackageManger("apt", "apt list --installed 2> /dev/null | wc -l");
-	return 0;
+  return 0;
 }
 
-int lfPrintCPU(lua_State* L) {
+int lfPrintCPU(lua_State *L) {
   // Open file
   FILE *file = fopen("/proc/cpuinfo", "r");
   if (file == NULL)
@@ -229,9 +239,10 @@ int lfPrintCPU(lua_State* L) {
   }
 
   fclose(file);
+  return 0;
 }
 
-int lfPrintArchitecture(lua_State* L) {
+int lfPrintArchitecture(lua_State *L) {
   // Variables
   int bufferSize = 100;
   char buffer[bufferSize];
@@ -243,4 +254,5 @@ int lfPrintArchitecture(lua_State* L) {
   printf("Architecture: ");
   printf("\033[0m"); // White
   printf("%s\n", buffer);
+  return 0;
 }
